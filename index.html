@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primitives &amp; Équations différentielles — Terminale Spécialité</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Jost:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<style>
+:root {
+  --bg:       #071628;
+  --bg2:      #091d35;
+  --bg3:      #0c2542;
+  --card:     #0a1e34;
+  --card2:    #0f2848;
+  --white:    #e8f0f8;
+  --white2:   #9ab8d0;
+  --white3:   #3a5878;
+  --yellow:   #f5c842;
+  --yellow2:  #c89c14;
+  --yellow3:  #1e1800;
+  --turq:     #26d4c0;
+  --turq2:    #0b3830;
+  --red:      #f05060;
+  --red2:     #280c14;
+  --violet:   #a078f0;
+  --violet2:  #180e34;
+  --green:    #50d890;
+  --green2:   #082816;
+  --border:   #0f2a48;
+  --ink:      #dceaf8;
+  --ink2:     #7898b8;
+  --ink3:     #2c4860;
+  --sh:       0 2px 16px rgba(0,0,0,0.45);
+  --sh2:      0 6px 40px rgba(0,0,0,0.55);
+  --r: 8px;
+  --font-h: 'DM Serif Display', Georgia, serif;
+  --font-b: 'Jost', sans-serif;
+  --font-m: 'JetBrains Mono', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--font-b);
+  font-size:16px;line-height:1.74;
+  background-image:
+    linear-gradient(rgba(38,212,192,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(38,212,192,0.025) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+
+/* ── HEADER ── */
+header{
+  background:var(--bg2);padding:4rem 2rem 3.2rem;
+  text-align:center;position:relative;overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+header::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 0%,rgba(245,200,66,0.12) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 70%,rgba(38,212,192,0.08) 0%,transparent 50%);
+  pointer-events:none;
+}
+header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--yellow),var(--turq),var(--yellow),transparent);}
+.badge{
+  display:inline-block;font-family:var(--font-m);font-size:0.6rem;
+  letter-spacing:0.2em;text-transform:uppercase;color:var(--yellow);
+  border:1px solid rgba(245,200,66,0.22);border-radius:3px;
+  padding:0.28em 1.1em;margin-bottom:1.3rem;background:rgba(245,200,66,0.05);
+}
+h1{
+  font-family:var(--font-h);font-size:clamp(2rem,5.5vw,3.6rem);
+  font-weight:400;line-height:1.1;color:var(--white);letter-spacing:0.01em;
+}
+h1 em{font-style:italic;color:var(--yellow);}
+.subtitle{font-size:0.95rem;color:var(--ink3);margin-top:0.8rem;font-style:italic;}
+.official-link{
+  display:inline-flex;align-items:center;gap:0.45em;
+  margin-top:1.2rem;font-family:var(--font-m);font-size:0.71rem;
+  color:var(--turq);text-decoration:none;
+  border-bottom:1px dashed rgba(38,212,192,0.38);padding-bottom:1px;transition:color .2s;
+}
+.official-link:hover{color:#80ffe8;}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(7,22,40,0.97);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none;}
+.nav-inner{display:flex;padding:0 1rem;min-width:max-content;}
+nav a{
+  display:flex;align-items:center;gap:0.38em;padding:.7rem .9rem;
+  font-family:var(--font-m);font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink3);text-decoration:none;
+  border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s;
+}
+nav a:hover,nav a.active{color:var(--yellow);border-color:var(--yellow2);}
+.nav-num{font-size:.5rem;opacity:.35;}
+
+/* ── MAIN ── */
+main{max-width:940px;margin:0 auto;padding:0 1.5rem 7rem;}
+section{padding-top:5rem;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s;}
+section.visible{opacity:1;transform:none;}
+.sec-hd{
+  display:flex;align-items:baseline;gap:1.1rem;
+  margin-bottom:2rem;padding-bottom:.8rem;border-bottom:1px solid var(--border);position:relative;
+}
+.sec-hd::after{content:'';position:absolute;bottom:-1px;left:0;width:55px;height:2px;
+  background:linear-gradient(90deg,var(--yellow),transparent);}
+.sec-num{font-family:var(--font-m);font-size:.57rem;color:var(--yellow);letter-spacing:.12em;flex-shrink:0;}
+h2{font-family:var(--font-h);font-size:clamp(1.3rem,3vw,1.9rem);font-weight:400;color:var(--white);letter-spacing:.01em;}
+h3{font-family:var(--font-h);font-size:1.15rem;font-style:italic;color:var(--turq);margin:2rem 0 .65rem;}
+p{margin-bottom:.9rem;color:var(--ink2);}
+li{margin-bottom:.3rem;color:var(--ink2);}
+
+/* ── BLOCKS ── */
+.block{border-left:3px solid;border-radius:0 var(--r) var(--r) 0;padding:1.1rem 1.4rem;margin:1.1rem 0;position:relative;}
+.block::before{
+  content:attr(data-label);position:absolute;top:-.6rem;left:1rem;
+  font-family:var(--font-m);font-size:.52rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:.17em .58em;border-radius:2px;
+}
+.block.def {border-color:var(--yellow); background:rgba(245,200,66,.06);}
+.block.def::before{background:var(--yellow);color:var(--bg);}
+.block.thm {border-color:var(--turq);  background:var(--turq2);}
+.block.thm::before{background:var(--turq);color:var(--bg);}
+.block.demo{border-color:var(--violet);background:var(--violet2);}
+.block.demo::before{background:var(--violet);color:#fff;}
+.block.cap {border-color:var(--green); background:var(--green2);}
+.block.cap::before{background:var(--green);color:var(--bg);}
+.block.warn{border-color:var(--red);   background:var(--red2);}
+.block.warn::before{background:var(--red);color:#fff;}
+
+details{margin:.8rem 0;}
+summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:.5rem;
+  font-family:var(--font-m);font-size:.73rem;font-weight:600;letter-spacing:.04em;
+  color:var(--violet);padding:.44rem 0;user-select:none;transition:color .2s;
+}
+summary:hover{color:var(--yellow);}
+summary::before{content:'▶';font-size:.52rem;transition:transform .2s;}
+details[open] summary::before{transform:rotate(90deg);}
+.proof-body{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.4rem;margin-top:.4rem;font-size:.9rem;color:var(--ink2);}
+
+/* ── TABLES ── */
+.tbl-w{overflow-x:auto;margin:1rem 0;border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--sh);}
+table{width:100%;border-collapse:collapse;font-size:.87rem;}
+thead tr{background:var(--bg3);}
+th{padding:.65rem .9rem;font-family:var(--font-m);font-size:.57rem;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);font-weight:600;text-align:left;border-bottom:1px solid var(--border);}
+td{padding:.6rem .9rem;border-bottom:1px solid var(--border);color:var(--ink2);}
+tr:last-child td{border-bottom:none;}
+tr:nth-child(even) td{background:rgba(255,255,255,.02);}
+
+/* ── CANVAS ── */
+.canvas-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin:1.2rem 0;box-shadow:var(--sh2);}
+.canvas-bar{
+  background:var(--bg3);padding:.5rem 1rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;
+  border-bottom:1px solid var(--border);
+  font-family:var(--font-m);font-size:.57rem;color:var(--ink3);letter-spacing:.08em;text-transform:uppercase;
+}
+.canvas-bar label{display:flex;align-items:center;gap:.35rem;font-size:.63rem;color:var(--ink2);}
+.canvas-bar input,.canvas-bar select{
+  font-family:var(--font-m);font-size:.67rem;background:var(--bg2);border:1px solid var(--border);
+  border-radius:3px;padding:.15rem .35rem;color:var(--ink);
+}
+.canvas-bar input[type=number]{width:62px;}
+.canvas-bar input[type=range]{width:90px;accent-color:var(--yellow);}
+canvas.viz{display:block;width:100%;cursor:crosshair;}
+
+/* ── CALC ── */
+.calc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.3rem 1.5rem;margin:1.2rem 0;box-shadow:var(--sh);}
+.calc-title{font-family:var(--font-m);font-size:.57rem;letter-spacing:.12em;text-transform:uppercase;color:var(--turq);margin-bottom:1rem;display:flex;align-items:center;gap:.5em;}
+.calc-title::before{content:'◈';}
+.controls{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin-bottom:.8rem;}
+.controls label{font-size:.82rem;color:var(--ink2);display:flex;align-items:center;gap:.35rem;font-family:var(--font-m);}
+.controls input,.controls select{background:var(--bg2);border:1px solid var(--border);border-radius:4px;color:var(--ink);padding:.27rem .44rem;font-family:var(--font-m);font-size:.82rem;transition:border-color .15s;}
+.controls input[type=number]{width:72px;}
+.controls select{width:auto;}
+.controls input:focus,.controls select:focus{outline:none;border-color:var(--yellow);}
+.result-box{background:var(--bg2);border-radius:6px;padding:.75rem 1rem;font-family:var(--font-m);font-size:.84rem;color:var(--yellow);border:1px solid var(--border);margin-top:.5rem;min-height:2.4rem;line-height:1.6;}
+
+/* ── PYTHON ── */
+.py-block{background:#040c18;border:1px solid #091628;border-radius:var(--r);margin:1.2rem 0;overflow:hidden;box-shadow:var(--sh2);}
+.py-hd{background:#020a14;display:flex;align-items:center;justify-content:space-between;padding:.55rem 1rem;border-bottom:1px solid #091628;flex-wrap:wrap;gap:.4rem;}
+.py-dots{display:flex;gap:5px;}
+.py-dot{width:9px;height:9px;border-radius:50%;}
+.py-dot.r{background:#ff5f57;}.py-dot.y{background:#febc2e;}.py-dot.g{background:#28c840;}
+.py-meta{display:flex;align-items:center;gap:.5rem;margin-left:.5rem;}
+.py-title{font-family:var(--font-m);font-size:.7rem;color:#1a3050;}
+.py-badge{font-family:var(--font-m);font-size:.55rem;color:#122040;border:1px solid #091628;border-radius:2px;padding:.12em .45em;text-transform:uppercase;letter-spacing:.07em;}
+.py-acts{display:flex;gap:.35rem;}
+.btn-run{background:rgba(40,200,64,.12);color:#28c840;border:1px solid rgba(40,200,64,.28);border-radius:4px;padding:.26rem .62rem;font-family:var(--font-m);font-size:.7rem;font-weight:600;cursor:pointer;transition:background .15s;}
+.btn-run:hover{background:rgba(40,200,64,.24);}
+.btn-dl{background:rgba(245,200,66,.08);color:var(--yellow);border:1px solid rgba(245,200,66,.2);border-radius:4px;padding:.26rem .62rem;font-family:var(--font-m);font-size:.7rem;font-weight:600;cursor:pointer;transition:background .15s;}
+.btn-dl:hover{background:rgba(245,200,66,.18);}
+.btn-rst{background:rgba(240,80,96,.1);color:var(--red);border:1px solid rgba(240,80,96,.25);border-radius:4px;padding:.26rem .62rem;font-family:var(--font-m);font-size:.7rem;font-weight:600;cursor:pointer;transition:background .15s;}
+.btn-rst:hover{background:rgba(240,80,96,.22);}
+textarea.py-code{display:block;width:100%;background:transparent;border:none;outline:none;color:#cdd6f4;font-family:var(--font-m);font-size:.8rem;line-height:1.65;padding:1rem 1.2rem;resize:vertical;min-height:175px;tab-size:4;white-space:pre;overflow-x:auto;}
+.py-out{border-top:1px solid #091628;padding:.75rem 1.2rem;font-family:var(--font-m);font-size:.78rem;color:#a6e3a1;min-height:2.3rem;white-space:pre-wrap;display:none;}
+.py-out.active{display:block;}
+.py-out.error{color:#f38ba8;}
+
+/* ── QCM ── */
+.qcm-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.4rem;}
+.chrono{display:flex;align-items:center;gap:.65rem;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:.44rem .9rem;box-shadow:var(--sh);}
+.chrono-d{font-family:var(--font-m);font-size:1rem;font-weight:600;color:var(--yellow);min-width:4ch;}
+.score-v{font-family:var(--font-m);font-weight:700;color:var(--turq);}
+.qcm-q{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.3rem 1.5rem;margin-bottom:1.1rem;box-shadow:var(--sh);transition:border-color .3s;}
+.qcm-q.correct{border-color:var(--green);background:var(--green2);}
+.qcm-q.wrong{border-color:var(--red);background:var(--red2);}
+.qcm-question{font-family:var(--font-h);font-size:1rem;font-weight:400;color:var(--white);margin-bottom:.9rem;}
+.qcm-opts{display:flex;flex-direction:column;gap:.44rem;}
+.qcm-opt{cursor:pointer;display:flex;align-items:center;gap:.65rem;padding:.54rem .85rem;border-radius:var(--r);border:1px solid var(--border);background:var(--bg2);font-size:.87rem;color:var(--ink2);transition:all .12s;}
+.qcm-opt:hover:not(.disabled){background:rgba(245,200,66,.07);border-color:var(--yellow2);color:var(--yellow);}
+.qcm-opt.selected{background:rgba(245,200,66,.07);border-color:var(--yellow);color:var(--yellow);}
+.qcm-opt.correct{background:var(--green2);border-color:var(--green);color:var(--green);}
+.qcm-opt.wrong{background:var(--red2);border-color:var(--red);color:var(--red);}
+.qcm-opt.disabled{pointer-events:none;}
+.opt-l{font-family:var(--font-m);font-size:.65rem;font-weight:600;width:1.5em;height:1.5em;display:flex;align-items:center;justify-content:center;background:var(--border);border-radius:3px;flex-shrink:0;}
+.qcm-fb{margin-top:.65rem;font-size:.82rem;color:var(--ink2);padding:.5rem .75rem;border-radius:var(--r);background:var(--bg3);display:none;font-style:italic;}
+.qcm-fb.active{display:block;}
+.qcm-acts{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem;}
+.btn-p{cursor:pointer;background:var(--yellow);color:var(--bg);border:none;border-radius:var(--r);padding:.6rem 1.4rem;font-family:var(--font-m);font-size:.77rem;font-weight:600;letter-spacing:.06em;transition:background .15s,transform .1s;}
+.btn-p:hover{background:var(--yellow2);transform:translateY(-1px);}
+.btn-s{cursor:pointer;background:var(--card);color:var(--ink2);border:1px solid var(--border);border-radius:var(--r);padding:.6rem 1.2rem;font-family:var(--font-m);font-size:.77rem;transition:background .15s;}
+.btn-s:hover{background:var(--bg3);}
+.qcm-res{background:rgba(245,200,66,.06);border:1px solid var(--yellow);border-radius:var(--r);padding:1.5rem;text-align:center;display:none;margin-top:1.4rem;}
+.qcm-res.active{display:block;}
+.res-sc{font-family:var(--font-h);font-size:2.6rem;font-weight:400;color:var(--yellow);}
+.res-msg{color:var(--ink2);margin-top:.5rem;font-family:var(--font-m);font-size:.78rem;}
+
+/* ── CONTACT ── */
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-top:1.4rem;}
+.cc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.3rem;text-align:center;text-decoration:none;display:block;box-shadow:var(--sh);transition:border-color .2s,transform .2s,box-shadow .2s;}
+.cc:hover{border-color:var(--yellow);transform:translateY(-2px);box-shadow:var(--sh2);}
+.cc img{width:100px;height:100px;border-radius:6px;margin-bottom:.75rem;}
+.cc-t{font-size:.9rem;font-weight:600;font-family:var(--font-h);color:var(--white);margin-bottom:.25rem;}
+.cc-s{font-size:.76rem;color:var(--ink3);font-style:italic;}
+.cc-l{font-size:.72rem;font-family:var(--font-m);color:var(--yellow);margin-top:.4rem;display:block;}
+
+#py-status{position:fixed;bottom:1.2rem;right:1.2rem;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:.42rem .85rem;font-family:var(--font-m);font-size:.67rem;color:var(--ink3);z-index:200;box-shadow:var(--sh);transition:opacity .5s;}
+#py-status.ready{color:var(--turq);}
+#py-status.hidden{opacity:0;pointer-events:none;}
+</style>
+</head>
+<body>
+<div id="py-status">⏳ Python — en attente</div>
+
+<header>
+  <div class="badge">Terminale · Spécialité Mathématiques · Analyse</div>
+  <h1>Primitives &amp; <em>Équations différentielles</em></h1>
+  <p class="subtitle">Primitives · Table des primitives · Équations y′ = ay · y′ = ay + b · Modélisation</p>
+  <a class="official-link"
+     href="https://eduscol.education.gouv.fr/sites/default/files/document/spe246annexe1158907pdf-84159.pdf"
+     target="_blank" rel="noopener">📄 Programme officiel Éduscol — Spécialité Terminale (p. 14) ↗</a>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#programme"><span class="nav-num">01</span> Programme</a>
+    <a href="#primitives"><span class="nav-num">02</span> Primitives</a>
+    <a href="#table"><span class="nav-num">03</span> Table</a>
+    <a href="#ed1"><span class="nav-num">04</span> y′ = ay</a>
+    <a href="#ed2"><span class="nav-num">05</span> y′ = ay + b</a>
+    <a href="#champs"><span class="nav-num">06</span> Champs de vecteurs</a>
+    <a href="#modelisation"><span class="nav-num">07</span> Modélisation</a>
+    <a href="#demo"><span class="nav-num">08</span> Démos</a>
+    <a href="#python"><span class="nav-num">09</span> Python</a>
+    <a href="#qcm"><span class="nav-num">10</span> QCM</a>
+    <a href="#contact"><span class="nav-num">11</span> Contact</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══════════ 01 PROGRAMME ══════════ -->
+<section id="programme">
+  <div class="sec-hd"><span class="sec-num">01</span><h2>Programme &amp; capacités attendues</h2></div>
+  <div class="block cap" data-label="Contenus — programme p. 14">
+    <p>• Notion de primitive d'une fonction continue sur un intervalle.</p>
+    <p>• Primitives des fonctions usuelles : \(x^n\), \(1/x\), \(e^x\), \(\cos x\), \(\sin x\), fonctions composées \(u'/u\), \(u'e^u\), \(u'u^n\), \(u'/\sqrt{u}\).</p>
+    <p>• Équation différentielle \(y'=ay\) (\(a\in\mathbb{R}\)) : solutions \(y=Ce^{ax}\). Problème de Cauchy.</p>
+    <p style="margin:0">• Équation différentielle \(y'=ay+b\) : solution particulière constante + solution générale de l'équation homogène.</p>
+  </div>
+  <div class="block cap" data-label="Capacités attendues">
+    <p>✦ Trouver une primitive ou la primitive vérifiant une condition initiale.</p>
+    <p>✦ Résoudre \(y'=ay\) et \(y'=ay+b\) avec ou sans condition initiale.</p>
+    <p>✦ Utiliser les primitives de \(u'/u\), \(u'\,e^u\), \(u'\,u^n\), \(u'/\!\sqrt{u}\).</p>
+    <p style="margin:0">✦ Modéliser et résoudre un problème de croissance, décroissance ou radioactivité.</p>
+  </div>
+</section>
+
+<!-- ══════════ 02 PRIMITIVES ══════════ -->
+<section id="primitives">
+  <div class="sec-hd"><span class="sec-num">02</span><h2>Notion de primitive</h2></div>
+
+  <h3>Définition</h3>
+  <div class="block def" data-label="Définition">
+    Soit \(f\) une fonction continue sur un intervalle \(I\). On appelle <strong>primitive de \(f\) sur \(I\)</strong> toute fonction \(F\) dérivable sur \(I\) telle que :
+    \[F'(x) = f(x)\quad\forall x\in I\]
+  </div>
+
+  <div class="block thm" data-label="Théorème d'existence">
+    Toute fonction <strong>continue</strong> sur un intervalle \(I\) admet des primitives sur \(I\).<br>
+    Si \(F\) et \(G\) sont deux primitives de \(f\) sur \(I\), alors \(F - G\) est une <strong>constante</strong> sur \(I\).<br><br>
+    Autrement dit : l'ensemble des primitives de \(f\) sur \(I\) est \(\{F + C \mid C\in\mathbb{R}\}\).
+  </div>
+
+  <details>
+    <summary>Démonstration — deux primitives diffèrent d'une constante</summary>
+    <div class="proof-body">
+      Soient \(F\) et \(G\) deux primitives de \(f\) sur \(I\). Posons \(H = F - G\).<br>
+      \(H'(x) = F'(x) - G'(x) = f(x) - f(x) = 0\) pour tout \(x\in I\).<br><br>
+      Or toute fonction dont la dérivée est nulle sur un intervalle est constante.<br>
+      Donc \(H = F - G = C\) avec \(C\in\mathbb{R}\). \(\blacksquare\)
+    </div>
+  </details>
+
+  <h3>Problème de Cauchy — condition initiale</h3>
+  <div class="block def" data-label="Définition — Cauchy">
+    Trouver la primitive de \(f\) sur \(I\) vérifiant \(F(x_0) = y_0\) (une <em>condition initiale</em>) :<br><br>
+    1. Écrire la forme générale \(F(x) = G(x) + C\) (où \(G\) est une primitive connue).<br>
+    2. Utiliser \(F(x_0) = y_0\) pour déterminer \(C\) : \(C = y_0 - G(x_0)\).<br>
+    3. La solution est alors <strong>unique</strong>.
+  </div>
+
+  <div class="block def" data-label="Exemple">
+    Trouver \(F\) primitive de \(f(x) = 2x + 3\) telle que \(F(1) = 5\).<br><br>
+    Forme générale : \(F(x) = x^2 + 3x + C\).<br>
+    Condition : \(F(1) = 1 + 3 + C = 5\), donc \(C = 1\).<br>
+    Solution : \(F(x) = x^2 + 3x + 1\). \(\blacksquare\)
+  </div>
+
+  <h3>Calculateur — primitive avec condition initiale</h3>
+  <div class="calc">
+    <div class="calc-title">Primitive vérifiant F(x₀) = y₀</div>
+    <div class="controls">
+      <label>Fonction :
+        <select id="prim-func" onchange="calcPrimitive()">
+          <option value="p2x3">2x + 3</option>
+          <option value="x2">x²</option>
+          <option value="cosx">cos(x)</option>
+          <option value="sinx">sin(x)</option>
+          <option value="ex">e^x</option>
+          <option value="inv_x">1/x (x>0)</option>
+          <option value="sqrt">1/√x (x>0)</option>
+          <option value="xn3">(2x+1)³ [via u'uⁿ]</option>
+        </select>
+      </label>
+      <label>\(x_0\)=<input type="number" id="prim-x0" value="0" step="0.5" oninput="calcPrimitive()"></label>
+      <label>\(y_0\)=<input type="number" id="prim-y0" value="1" step="0.5" oninput="calcPrimitive()"></label>
+    </div>
+    <div class="result-box" id="prim-res"></div>
+  </div>
+</section>
+
+<!-- ══════════ 03 TABLE DES PRIMITIVES ══════════ -->
+<section id="table">
+  <div class="sec-hd"><span class="sec-num">03</span><h2>Table des primitives</h2></div>
+
+  <h3>Primitives de base</h3>
+  <div class="tbl-w">
+    <table>
+      <thead><tr><th>Fonction \(f(x)\)</th><th>Primitive \(F(x)\)</th><th>Conditions</th></tr></thead>
+      <tbody>
+        <tr><td>\(k\) (constante)</td><td>\(kx + C\)</td><td></td></tr>
+        <tr><td>\(x^n\)</td><td>\(\dfrac{x^{n+1}}{n+1}+C\)</td><td>\(n\neq -1\)</td></tr>
+        <tr><td>\(\dfrac{1}{x}\)</td><td>\(\ln|x|+C\)</td><td>\(x\neq 0\)</td></tr>
+        <tr><td>\(e^x\)</td><td>\(e^x+C\)</td><td></td></tr>
+        <tr><td>\(\cos x\)</td><td>\(\sin x+C\)</td><td></td></tr>
+        <tr><td>\(\sin x\)</td><td>\(-\cos x+C\)</td><td></td></tr>
+        <tr><td>\(\dfrac{1}{\sqrt{x}}\)</td><td>\(2\sqrt{x}+C\)</td><td>\(x>0\)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Primitives de fonctions composées (\(u = u(x)\))</h3>
+  <div class="tbl-w">
+    <table>
+      <thead><tr><th>Fonction</th><th>Primitive</th><th>Conditions</th></tr></thead>
+      <tbody>
+        <tr><td>\(u'\,e^u\)</td><td>\(e^u+C\)</td><td></td></tr>
+        <tr><td>\(\dfrac{u'}{u}\)</td><td>\(\ln|u|+C\)</td><td>\(u\neq 0\)</td></tr>
+        <tr><td>\(u'\,u^n\)</td><td>\(\dfrac{u^{n+1}}{n+1}+C\)</td><td>\(n\neq -1\)</td></tr>
+        <tr><td>\(\dfrac{u'}{2\sqrt{u}}\) ou \(u'\,u^{-1/2}\)</td><td>\(\sqrt{u}+C\)</td><td>\(u>0\)</td></tr>
+        <tr><td>\(u'\cos u\)</td><td>\(\sin u+C\)</td><td></td></tr>
+        <tr><td>\(-u'\sin u\)</td><td>\(\cos u+C\)</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Exemples de primitives composées</h3>
+  <div class="block def" data-label="Exemples">
+    <p>• \(f(x)=2xe^{x^2}\) : ici \(u=x^2\), \(u'=2x\) → primitive \(e^{x^2}+C\)</p>
+    <p>• \(f(x)=\dfrac{2x}{x^2+1}\) : ici \(u=x^2+1\), \(u'=2x\) → primitive \(\ln(x^2+1)+C\)</p>
+    <p>• \(f(x)=3x^2(x^3+1)^5\) : \(u=x^3+1\), \(u'=3x^2\) → primitive \(\dfrac{(x^3+1)^6}{6}+C\)</p>
+    <p>• \(f(x)=\dfrac{x}{\sqrt{x^2+1}}\) : \(u=x^2+1\), \(u'=2x\), donc \(f=\frac{u'}{2}u^{-1/2}\) → primitive \(\sqrt{x^2+1}+C\)</p>
+    <p style="margin:0">• \(f(x)=\cos(x)\,e^{\sin x}\) : \(u=\sin x\), \(u'=\cos x\) → primitive \(e^{\sin x}+C\)</p>
+  </div>
+
+  <h3>Calculateur de primitives composées</h3>
+  <div class="calc">
+    <div class="calc-title">Identifier et calculer la primitive</div>
+    <div class="controls">
+      <label>Forme :
+        <select id="comp-func" onchange="calcComp()">
+          <option value="ueu">u'·eᵘ → e^u</option>
+          <option value="uou">u'/u → ln|u|</option>
+          <option value="uun">u'·uⁿ → u^(n+1)/(n+1)</option>
+          <option value="usqrt">u'/(2√u) → √u</option>
+        </select>
+      </label>
+      <label>Exemple :
+        <select id="comp-ex" onchange="calcComp()">
+          <option value="0">Exemple 1</option>
+          <option value="1">Exemple 2</option>
+          <option value="2">Exemple 3</option>
+        </select>
+      </label>
+    </div>
+    <div class="result-box" id="comp-res"></div>
+  </div>
+</section>
+
+<!-- ══════════ 04 y' = ay ══════════ -->
+<section id="ed1">
+  <div class="sec-hd"><span class="sec-num">04</span><h2>Équation différentielle \(y' = ay\)</h2></div>
+
+  <div class="block thm" data-label="Théorème — Solutions de y′ = ay">
+    Les solutions de l'équation différentielle \(y' = ay\) (\(a\in\mathbb{R}\)) sur \(\mathbb{R}\) sont exactement les fonctions :
+    \[y(x) = C\,e^{ax},\quad C\in\mathbb{R}\]
+    La condition initiale \(y(x_0) = y_0\) détermine uniquement \(C = y_0\,e^{-ax_0}\), donnant la solution :
+    \[y(x) = y_0\,e^{a(x-x_0)}\]
+  </div>
+
+  <details>
+    <summary>Démonstration — Les seules solutions sont les Ce^(ax)</summary>
+    <div class="proof-body">
+      <strong>Étape 1 — Vérification :</strong> Si \(y=Ce^{ax}\), alors \(y'=Cae^{ax}=a(Ce^{ax})=ay\). ✓<br><br>
+      <strong>Étape 2 — Unicité :</strong> Soit \(y\) une solution quelconque. Posons \(z(x)=y(x)e^{-ax}\).<br>
+      \(z'(x)=y'(x)e^{-ax}+y(x)\cdot(-a)e^{-ax}=(y'(x)-ay(x))e^{-ax}=0\) (car \(y'=ay\)).<br><br>
+      Donc \(z\) est constante : \(z(x)=C\), soit \(y(x)=Ce^{ax}\). \(\blacksquare\)
+    </div>
+  </details>
+
+  <h3>Interprétation — croissance / décroissance exponentielle</h3>
+  <div class="block def" data-label="Interprétation physique">
+    <p>• \(a > 0\) : <strong>croissance exponentielle</strong> (population, intérêts composés...)</p>
+    <p>• \(a < 0\) : <strong>décroissance exponentielle</strong> (radioactivité, refroidissement...)</p>
+    <p>• \(a = 0\) : \(y' = 0\) → \(y\) constante</p>
+    <p style="margin:0">• <strong>Temps de demi-vie</strong> (\(a<0\)) : temps \(T_{1/2}\) tel que \(y(T_{1/2})=y_0/2\) → \(T_{1/2}=\dfrac{\ln 2}{|a|}\)</p>
+  </div>
+
+  <h3>Exemples</h3>
+  <div class="block def" data-label="Exemples résolus">
+    <p><strong>Ex. 1 :</strong> \(y'=3y\), \(y(0)=2\) → \(y(x)=2e^{3x}\)</p>
+    <p><strong>Ex. 2 :</strong> \(y'=-0{,}5y\), \(y(0)=100\) → \(y(t)=100e^{-0{,}5t}\) (décroissance)</p>
+    <p style="margin:0"><strong>Ex. 3 :</strong> \(y'=2y\), \(y(1)=e^2\) → \(C=e^2\cdot e^{-2\cdot 1}=1\), donc \(y(x)=e^{2x}\)</p>
+  </div>
+
+  <h3>Visualiseur — familles de solutions</h3>
+  <div class="canvas-wrap">
+    <div class="canvas-bar">
+      <span>Famille de solutions de y′ = ay — choisir a et la condition initiale</span>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+        <label>\(a\)= <input type="range" id="ed1-a" value="-0.5" min="-2" max="2" step="0.1" oninput="drawED1()"> <span id="ed1-a-v">-0.5</span></label>
+        <label>\(y_0\)= <input type="number" id="ed1-y0" value="1" step="0.5" oninput="drawED1()"></label>
+        <label>Famille <input type="checkbox" id="ed1-fam" checked onchange="drawED1()"></label>
+      </div>
+    </div>
+    <canvas class="viz" id="canvas-ed1" style="height:300px;"></canvas>
+  </div>
+
+  <h3>Calculateur — résolution de y′ = ay</h3>
+  <div class="calc">
+    <div class="calc-title">Résoudre y′ = ay avec condition initiale</div>
+    <div class="controls">
+      <label>\(a\)=<input type="number" id="c1-a" value="-0.5" step="0.1" oninput="calcED1()"></label>
+      <label>\(x_0\)=<input type="number" id="c1-x0" value="0" step="0.5" oninput="calcED1()"></label>
+      <label>\(y_0\)=<input type="number" id="c1-y0" value="1" step="0.5" oninput="calcED1()"></label>
+      <label>en \(x\)=<input type="number" id="c1-x" value="2" step="0.5" oninput="calcED1()"></label>
+    </div>
+    <div class="result-box" id="c1-res"></div>
+  </div>
+</section>
+
+<!-- ══════════ 05 y' = ay + b ══════════ -->
+<section id="ed2">
+  <div class="sec-hd"><span class="sec-num">05</span><h2>Équation différentielle \(y' = ay + b\)</h2></div>
+
+  <div class="block thm" data-label="Théorème — Solutions de y′ = ay + b">
+    Soit \(a\neq 0\). Les solutions de \(y'=ay+b\) sont :
+    \[y(x) = C\,e^{ax} + \frac{b}{-a} = C\,e^{ax} - \frac{b}{a},\quad C\in\mathbb{R}\]
+    <strong>Méthode :</strong>
+    <ol style="margin:.5rem 0 0 1.3rem">
+      <li>Trouver une <em>solution particulière constante</em> \(y^* = -b/a\) (poser \(y'=0\))</li>
+      <li>Résoudre l'équation <em>homogène</em> \(y'=ay\) → \(y_h = Ce^{ax}\)</li>
+      <li>Solution générale : \(y = y_h + y^* = Ce^{ax} - b/a\)</li>
+    </ol>
+  </div>
+
+  <details>
+    <summary>Démonstration — structure de l'ensemble des solutions</summary>
+    <div class="proof-body">
+      Soit \(y^*=-b/a\) une solution particulière (constante) : \((y^*)' = 0 = a(-b/a)+b = -b+b=0\). ✓<br><br>
+      Si \(y\) est une solution quelconque de \(y'=ay+b\), posons \(z=y-y^*\).<br>
+      \(z'=y'-(y^*)'=ay+b-0=a(y-y^*+y^*)+b=az+ay^*+b=az+a(-b/a)+b=az\).<br><br>
+      Donc \(z\) est solution de \(z'=az\), donc \(z=Ce^{ax}\), donc \(y=Ce^{ax}+y^*=Ce^{ax}-b/a\). \(\blacksquare\)
+    </div>
+  </details>
+
+  <h3>Cas \(a = 0\) — équation \(y' = b\)</h3>
+  <div class="block def" data-label="Cas particulier">
+    Si \(a=0\) : \(y'=b\) → les solutions sont \(y(x)=bx+C\) (primitives de la constante \(b\)).
+  </div>
+
+  <h3>Exemples</h3>
+  <div class="block def" data-label="Exemples résolus">
+    <p><strong>Ex. 1 :</strong> \(y'=2y-4\). Sol. particulière : \(y^*=4/2=2\). Sol. générale : \(y=Ce^{2x}+2\).</p>
+    <p><strong>Ex. 2 :</strong> \(y'=-y+3\), \(y(0)=1\). Sol. gén. : \(y=Ce^{-x}+3\). Condition : \(1=C+3\) → \(C=-2\). Sol. : \(y=-2e^{-x}+3\).</p>
+    <p style="margin:0"><strong>Ex. 3 :</strong> \(y'=0{,}1y+500\), \(y(0)=0\) (modèle de croissance avec apport constant). Sol. gén. : \(y=Ce^{0{,}1t}-5000\). Condition : \(0=C-5000\) → \(C=5000\). Sol. : \(y=5000(e^{0{,}1t}-1)\).</p>
+  </div>
+
+  <h3>Visualiseur — familles de solutions</h3>
+  <div class="canvas-wrap">
+    <div class="canvas-bar">
+      <span>Famille de solutions de y′ = ay + b</span>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+        <label>\(a\)= <input type="range" id="ed2-a" value="-1" min="-2" max="2" step="0.1" oninput="drawED2()"> <span id="ed2-a-v">-1</span></label>
+        <label>\(b\)= <input type="range" id="ed2-b" value="2" min="-4" max="4" step="0.5" oninput="drawED2()"> <span id="ed2-b-v">2</span></label>
+        <label>\(y_0\)= <input type="number" id="ed2-y0" value="1" step="0.5" oninput="drawED2()"></label>
+      </div>
+    </div>
+    <canvas class="viz" id="canvas-ed2" style="height:300px;"></canvas>
+  </div>
+
+  <h3>Calculateur — résolution de y′ = ay + b</h3>
+  <div class="calc">
+    <div class="calc-title">Résoudre y′ = ay + b avec condition initiale</div>
+    <div class="controls">
+      <label>\(a\)=<input type="number" id="c2-a" value="-1" step="0.1" oninput="calcED2()"></label>
+      <label>\(b\)=<input type="number" id="c2-b" value="3" step="0.5" oninput="calcED2()"></label>
+      <label>\(x_0\)=<input type="number" id="c2-x0" value="0" step="0.5" oninput="calcED2()"></label>
+      <label>\(y_0\)=<input type="number" id="c2-y0" value="1" step="0.5" oninput="calcED2()"></label>
+      <label>en \(x\)=<input type="number" id="c2-x" value="3" step="0.5" oninput="calcED2()"></label>
+    </div>
+    <div class="result-box" id="c2-res"></div>
+  </div>
+</section>
+
+<!-- ══════════ 06 CHAMPS DE VECTEURS ══════════ -->
+<section id="champs">
+  <div class="sec-hd"><span class="sec-num">06</span><h2>Champs de vecteurs &amp; courbes intégrales</h2></div>
+
+  <div class="block def" data-label="Définition — Champ de vecteurs">
+    À chaque point \((x,y)\), l'équation différentielle \(y'=f(x,y)\) associe une <strong>pente</strong> \(f(x,y)\). L'ensemble de ces petits segments de pentes constitue le <strong>champ de vecteurs directeurs</strong>.<br><br>
+    Les <strong>courbes intégrales</strong> sont les graphes des solutions — elles sont tangentes aux segments du champ en chaque point.
+  </div>
+
+  <h3>Champ de vecteurs interactif</h3>
+  <div class="canvas-wrap">
+    <div class="canvas-bar">
+      <span>Champ de pentes + courbes intégrales</span>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+        <label>Équation :
+          <select id="cv-eq" onchange="drawChamp()">
+            <option value="ay">y′ = ay (a choisi)</option>
+            <option value="ayb">y′ = ay + b (a,b choisis)</option>
+            <option value="x">y′ = x</option>
+            <option value="y2">y′ = y²</option>
+            <option value="xy">y′ = x·y</option>
+          </select>
+        </label>
+        <label>\(a\)= <input type="number" id="cv-a" value="-0.8" step="0.2" style="width:52px" oninput="drawChamp()"></label>
+        <label>\(b\)= <input type="number" id="cv-b" value="2" step="0.5" style="width:52px" oninput="drawChamp()"></label>
+      </div>
+    </div>
+    <canvas class="viz" id="canvas-champ" style="height:360px;"></canvas>
+  </div>
+</section>
+
+<!-- ══════════ 07 MODÉLISATION ══════════ -->
+<section id="modelisation">
+  <div class="sec-hd"><span class="sec-num">07</span><h2>Modélisation — applications</h2></div>
+
+  <h3>Désintégration radioactive</h3>
+  <div class="block def" data-label="Modèle">
+    La quantité \(N(t)\) d'atomes radioactifs vérifie \(N'(t)=-\lambda N(t)\) (\(\lambda>0\)).<br>
+    Solution : \(N(t)=N_0 e^{-\lambda t}\).<br>
+    <strong>Demi-vie</strong> : \(T_{1/2}=\dfrac{\ln 2}{\lambda}\) (temps pour que \(N\) soit divisée par 2).
+  </div>
+
+  <h3>Loi de Newton du refroidissement</h3>
+  <div class="block def" data-label="Modèle">
+    La température \(T(t)\) d'un objet dans un milieu à température \(T_\infty\) vérifie :<br>
+    \(T'(t)=-k(T(t)-T_\infty)\), soit \(T'=-kT+kT_\infty\) → forme \(y'=ay+b\).<br>
+    Solution : \(T(t)=T_\infty+(T_0-T_\infty)e^{-kt}\). Tendance vers \(T_\infty\) quand \(t\to+\infty\).
+  </div>
+
+  <h3>Croissance logistique</h3>
+  <div class="block def" data-label="Extension (hors programme, illustratif)">
+    Le modèle \(y'=ay(K-y)\) (équation logistique) modélise une population avec capacité limite \(K\).<br>
+    La solution présente une phase de croissance rapide puis une saturation — typique des épidémies, populations animales, etc. L'équation est non linéaire et se résout par séparation des variables.
+  </div>
+
+  <h3>Simulateur de modèles</h3>
+  <div class="canvas-wrap">
+    <div class="canvas-bar">
+      <span>Simulation d'un modèle de physique ou biologie</span>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+        <label>Modèle :
+          <select id="mod-sel" onchange="drawModel()">
+            <option value="radio">Désintégration radioactive</option>
+            <option value="refroid">Refroidissement de Newton</option>
+            <option value="croiss">Croissance exponentielle</option>
+            <option value="interet">Intérêts composés continus</option>
+          </select>
+        </label>
+        <label>Paramètre : <input type="range" id="mod-param" value="0.5" min="0.05" max="2" step="0.05" oninput="drawModel()"> <span id="mod-pv">0.50</span></label>
+      </div>
+    </div>
+    <canvas class="viz" id="canvas-model" style="height:280px;"></canvas>
+  </div>
+</section>
+
+<!-- ══════════ 08 DÉMONSTRATIONS ══════════ -->
+<section id="demo">
+  <div class="sec-hd"><span class="sec-num">08</span><h2>Démonstrations exemplaires du programme</h2></div>
+
+  <h3>Démo 1 — Les solutions de y′ = ay sont les Ce^(ax)</h3>
+  <div class="block demo" data-label="Démonstration complète">
+    Voir section 04 — démonstration en deux étapes : vérification directe + unicité via \(z=ye^{-ax}\).
+  </div>
+
+  <h3>Démo 2 — Solution générale de y′ = ay + b</h3>
+  <div class="block demo" data-label="Démonstration">
+    Voir section 05 — décomposition en solution particulière \(y^*=-b/a\) + homogène \(Ce^{ax}\).
+  </div>
+
+  <h3>Démo 3 — La primitive de u′eᵘ est eᵘ</h3>
+  <div class="block demo" data-label="Démonstration">
+    Posons \(F(x) = e^{u(x)}\). Par la règle de la chaîne :<br><br>
+    \(F'(x) = u'(x)\,e^{u(x)}\)<br><br>
+    Donc \(F=e^u\) est bien une primitive de \(f=u'e^u\). \(\blacksquare\)
+  </div>
+
+  <h3>Démo 4 — La primitive de u′/u est ln|u|</h3>
+  <div class="block demo" data-label="Démonstration">
+    Posons \(F(x) = \ln|u(x)|\). Pour \(u(x)\neq 0\) :<br><br>
+    Si \(u>0\) : \(F'(x)=\dfrac{u'(x)}{u(x)}\). \(\checkmark\)<br>
+    Si \(u<0\) : \(F(x)=\ln(-u(x))\), donc \(F'(x)=\dfrac{-u'(x)}{-u(x)}=\dfrac{u'(x)}{u(x)}\). \(\checkmark\)<br><br>
+    Dans les deux cas : \((ln|u|)' = u'/u\). \(\blacksquare\)
+  </div>
+
+  <h3>Démo 5 — Demi-vie : T₁/₂ = ln(2)/λ</h3>
+  <div class="block demo" data-label="Démonstration">
+    \(N(t)=N_0e^{-\lambda t}\). On cherche \(T_{1/2}\) tel que \(N(T_{1/2})=N_0/2\) :<br><br>
+    \(N_0e^{-\lambda T_{1/2}}=\dfrac{N_0}{2}\)<br>
+    \(e^{-\lambda T_{1/2}}=\dfrac{1}{2}=2^{-1}\)<br>
+    \(-\lambda T_{1/2}=\ln(2^{-1})=-\ln 2\)<br>
+    \(T_{1/2}=\dfrac{\ln 2}{\lambda}\) \(\blacksquare\)
+  </div>
+</section>
+
+<!-- ══════════ 09 PYTHON ══════════ -->
+<section id="python">
+  <div class="sec-hd"><span class="sec-num">09</span><h2>Algorithmes Python</h2></div>
+
+  <!-- PY 1 -->
+  <div class="py-block" id="py1">
+    <div class="py-hd">
+      <div style="display:flex;align-items:center">
+        <div class="py-dots"><div class="py-dot r"></div><div class="py-dot y"></div><div class="py-dot g"></div></div>
+        <div class="py-meta"><span class="py-title">primitives_verification.py</span><span class="py-badge">Programme officiel</span></div>
+      </div>
+      <div class="py-acts">
+        <button class="btn-run" onclick="runPy('py1')">▶ Exécuter</button>
+        <button class="btn-dl" onclick="dlPy('py1')">⬇ .py</button>
+        <button class="btn-rst" onclick="rstPy('py1')">↺</button>
+      </div>
+    </div>
+    <textarea class="py-code" id="py1-code">"""
+Vérification numérique des primitives.
+"""
+import math
+
+def deriv_num(F, x, h=1e-8):
+    return (F(x+h) - F(x-h)) / (2*h)
+
+def verifier_primitive(nom_f, f, nom_F, F, points):
+    """Vérifie que F' ≈ f en plusieurs points."""
+    print(f"\n  f = {nom_f}   →   F = {nom_F}")
+    print(f"  {'x':>6}  {'f(x)':>12}  {'F\'(x) num':>14}  {'écart':>10}")
+    print("  " + "-"*46)
+    for x in points:
+        try:
+            fx  = f(x)
+            fpx = deriv_num(F, x)
+            print(f"  {x:>6.3f}  {fx:>12.8f}  {fpx:>14.8f}  {abs(fx-fpx):>10.2e}")
+        except Exception as e:
+            print(f"  {x:>6.3f}  ERREUR: {e}")
+
+primitives = [
+    ("x³",          lambda x: x**3,                   "x⁴/4",          lambda x: x**4/4,       [-2,-1,0,1,2]),
+    ("1/x",         lambda x: 1/x,                    "ln|x|",         lambda x: math.log(abs(x)), [0.5,1,2,3]),
+    ("e^x",         lambda x: math.exp(x),            "e^x",           lambda x: math.exp(x),  [-1,0,1,2]),
+    ("cos(x)",      lambda x: math.cos(x),            "sin(x)",        lambda x: math.sin(x),  [0,1,2,3]),
+    ("sin(x)",      lambda x: math.sin(x),            "−cos(x)",       lambda x: -math.cos(x), [0,1,2,3]),
+    ("2x·e^(x²)",   lambda x: 2*x*math.exp(x**2),    "e^(x²)",        lambda x: math.exp(x**2), [-1,0,1]),
+    ("2x/(x²+1)",   lambda x: 2*x/(x**2+1),          "ln(x²+1)",      lambda x: math.log(x**2+1), [-2,0,1,2]),
+    ("3x²(x³+1)⁴", lambda x: 3*x**2*(x**3+1)**4,    "(x³+1)⁵/5",    lambda x: (x**3+1)**5/5, [-1,0,1]),
+]
+
+print("=== Vérification des primitives ===")
+for args in primitives:
+    verifier_primitive(*args)</textarea>
+    <div class="py-out" id="py1-out"></div>
+  </div>
+
+  <!-- PY 2 -->
+  <div class="py-block" id="py2">
+    <div class="py-hd">
+      <div style="display:flex;align-items:center">
+        <div class="py-dots"><div class="py-dot r"></div><div class="py-dot y"></div><div class="py-dot g"></div></div>
+        <div class="py-meta"><span class="py-title">ed_yp_ay.py</span><span class="py-badge">Programme officiel</span></div>
+      </div>
+      <div class="py-acts">
+        <button class="btn-run" onclick="runPy('py2')">▶ Exécuter</button>
+        <button class="btn-dl" onclick="dlPy('py2')">⬇ .py</button>
+        <button class="btn-rst" onclick="rstPy('py2')">↺</button>
+      </div>
+    </div>
+    <textarea class="py-code" id="py2-code">"""
+Équation différentielle y' = ay — résolution analytique + Euler.
+"""
+import math
+
+def resoudre_yp_ay(a, x0, y0):
+    """Solution analytique de y' = ay, y(x0) = y0."""
+    C = y0 * math.exp(-a * x0)
+    return lambda x: C * math.exp(a * x), C
+
+def methode_euler(f, x0, y0, xf, n=1000):
+    """
+    Méthode d'Euler explicite pour y' = f(x,y).
+    Retourne les listes (xs, ys).
+    """
+    h = (xf - x0) / n
+    x, y = x0, y0
+    xs, ys = [x], [y]
+    for _ in range(n):
+        y = y + h * f(x, y)
+        x = x + h
+        xs.append(x)
+        ys.append(y)
+    return xs, ys
+
+print("=== y' = ay : solutions analytiques ===\n")
+cas = [
+    (1,  0, 1,  "Croissance a=1, y(0)=1"),
+    (-1, 0, 1,  "Décroissance a=-1, y(0)=1"),
+    (2,  0, 0.5,"Croissance rapide a=2, y(0)=0.5"),
+    (-0.5,0,10,"Demi-vie λ=0.5, y(0)=10"),
+]
+for a, x0, y0, label in cas:
+    sol, C = resoudre_yp_ay(a, x0, y0)
+    print(f"  {label}")
+    print(f"  y(x) = {C:.4f}·e^({a}x)")
+    if a < 0:
+        t12 = math.log(2)/abs(a)
+        print(f"  Demi-vie T₁/₂ = ln(2)/{abs(a)} = {t12:.4f}")
+    print(f"  Vérification : y(1)={sol(1):.6f}, y'(1)≈{a*sol(1):.6f}, a·y(1)={a*sol(1):.6f}")
+    print()
+
+print("=== Comparaison Euler vs analytique ===")
+a = -0.5
+f_eq = lambda x, y: a * y
+sol_exact, _ = resoudre_yp_ay(a, 0, 1)
+for n in [10, 50, 200, 1000]:
+    xs, ys = methode_euler(f_eq, 0, 1, 4, n)
+    err = abs(ys[-1] - sol_exact(4))
+    print(f"  n={n:5d}  y_Euler(4)={ys[-1]:.8f}  y_exact(4)={sol_exact(4):.8f}  erreur={err:.2e}")</textarea>
+    <div class="py-out" id="py2-out"></div>
+  </div>
+
+  <!-- PY 3 -->
+  <div class="py-block" id="py3">
+    <div class="py-hd">
+      <div style="display:flex;align-items:center">
+        <div class="py-dots"><div class="py-dot r"></div><div class="py-dot y"></div><div class="py-dot g"></div></div>
+        <div class="py-meta"><span class="py-title">ed_yp_ayb.py</span><span class="py-badge">Programme officiel</span></div>
+      </div>
+      <div class="py-acts">
+        <button class="btn-run" onclick="runPy('py3')">▶ Exécuter</button>
+        <button class="btn-dl" onclick="dlPy('py3')">⬇ .py</button>
+        <button class="btn-rst" onclick="rstPy('py3')">↺</button>
+      </div>
+    </div>
+    <textarea class="py-code" id="py3-code">"""
+Équation différentielle y' = ay + b — résolution et applications.
+"""
+import math
+
+def resoudre_yp_ayb(a, b, x0, y0):
+    """Solution de y' = ay + b, y(x0) = y0 (a ≠ 0)."""
+    ystar = -b / a          # solution particulière constante
+    C = (y0 - ystar) * math.exp(-a * x0)
+    sol = lambda x: C * math.exp(a * x) + ystar
+    return sol, C, ystar
+
+print("=== y' = ay + b : résolution ===\n")
+cas = [
+    (-1, 3, 0, 1,  "y'=-y+3, y(0)=1"),
+    (2, -4, 0, 5,  "y'=2y-4, y(0)=5"),
+    (-0.1, 500, 0, 0, "Médicament : y'=-0.1y+500, y(0)=0"),
+    (-1, 0, 0, 10, "y'=-y (homogène), y(0)=10"),
+]
+for a, b, x0, y0, label in cas:
+    if a == 0:
+        print(f"  {label} → cas y'=b : y(x)={b}x+{y0}")
+        continue
+    sol, C, ystar = resoudre_yp_ayb(a, b, x0, y0)
+    print(f"  {label}")
+    print(f"  Solution particulière y* = {ystar:.4f}")
+    print(f"  Solution générale : y(x) = {C:.4f}·e^({a}x) + {ystar:.4f}")
+    print(f"  Limite en +∞ : ", end="")
+    if a < 0:
+        print(f"{ystar:.4f}  (asymptote horizontale)")
+    else:
+        print("+∞" if C > 0 else ("-∞" if C < 0 else f"{ystar}"))
+    # Vérification
+    x_test = x0 + 1
+    yv = sol(x_test)
+    dyv = a * yv + b
+    dy_num = (sol(x_test+1e-7)-sol(x_test-1e-7))/(2e-7)
+    print(f"  Vérif en x={x_test}: y'={dy_num:.6f}, ay+b={dyv:.6f}  {'✓' if abs(dy_num-dyv)<1e-5 else '✗'}")
+    print()
+
+print("=== Refroidissement de Newton ===")
+T_inf, T0, k = 20, 90, 0.1   # °C, °C, min⁻¹
+sol_T, C, _ = resoudre_yp_ayb(-k, k*T_inf, 0, T0)
+print(f"T(t) = {T_inf} + {T0-T_inf}·e^(-{k}t)")
+for t in [0, 5, 10, 20, 30, 60]:
+    print(f"  t={t:4}min : T={sol_T(t):.2f}°C")</textarea>
+    <div class="py-out" id="py3-out"></div>
+  </div>
+
+  <!-- PY 4 -->
+  <div class="py-block" id="py4">
+    <div class="py-hd">
+      <div style="display:flex;align-items:center">
+        <div class="py-dots"><div class="py-dot r"></div><div class="py-dot y"></div><div class="py-dot g"></div></div>
+        <div class="py-meta"><span class="py-title">demi_vie_radioactivite.py</span><span class="py-badge">Programme officiel</span></div>
+      </div>
+      <div class="py-acts">
+        <button class="btn-run" onclick="runPy('py4')">▶ Exécuter</button>
+        <button class="btn-dl" onclick="dlPy('py4')">⬇ .py</button>
+        <button class="btn-rst" onclick="rstPy('py4')">↺</button>
+      </div>
+    </div>
+    <textarea class="py-code" id="py4-code">"""
+Désintégration radioactive et demi-vie — programme officiel.
+"""
+import math
+
+def demi_vie(lam):
+    """T₁/₂ = ln(2) / λ"""
+    return math.log(2) / lam
+
+def radioactivite(N0, lam, t):
+    """N(t) = N0 · e^(-λt)"""
+    return N0 * math.exp(-lam * t)
+
+def trouver_lambda(N0, N1, t1):
+    """Calculer λ sachant N(t1) = N1."""
+    return -math.log(N1/N0) / t1
+
+# ── Isotopes connus ────────────────────────────────────
+isotopes = [
+    ("Carbone-14",    5730,   "ans"),
+    ("Iode-131",      8.02,   "jours"),
+    ("Strontium-90",  28.8,   "ans"),
+    ("Uranium-238",   4.468e9,"ans"),
+    ("Radium-226",    1600,   "ans"),
+]
+
+print("=== Constantes de désintégration λ = ln(2)/T₁/₂ ===\n")
+print(f"{'Isotope':>15}  {'T₁/₂':>14}  {'λ':>16}")
+print("-" * 50)
+for nom, T12, unite in isotopes:
+    lam = math.log(2) / T12
+    print(f"{nom:>15}  {T12:>12.4g} {unite}  {lam:>16.4e}")
+
+print()
+print("=== Exemple : Carbone-14 (datation) ===")
+lam_C14 = math.log(2) / 5730
+N0 = 100  # % d'activité initiale
+print(f"λ = {lam_C14:.6e} an⁻¹")
+print()
+print(f"{'t (ans)':>12}  {'N(t) %':>10}  {'Fraction':>10}")
+for t in [0, 1000, 5730, 10000, 20000, 50000]:
+    N = radioactivite(N0, lam_C14, t)
+    print(f"{t:>12}  {N:>10.4f}  {N/N0:>10.6f}")
+
+print()
+print("=== Problème inverse : trouver λ et T₁/₂ ===")
+print("Un échantillon passe de 80 à 60 unités en 10 ans.")
+lam = trouver_lambda(80, 60, 10)
+T12 = demi_vie(lam)
+print(f"  λ = {lam:.6f} an⁻¹")
+print(f"  T₁/₂ = {T12:.4f} ans")
+print(f"  Vérification : N(10) = 80·e^(-{lam:.4f}·10) = {radioactivite(80,lam,10):.4f}")</textarea>
+    <div class="py-out" id="py4-out"></div>
+  </div>
+
+  <!-- PY 5 -->
+  <div class="py-block" id="py5">
+    <div class="py-hd">
+      <div style="display:flex;align-items:center">
+        <div class="py-dots"><div class="py-dot r"></div><div class="py-dot y"></div><div class="py-dot g"></div></div>
+        <div class="py-meta"><span class="py-title">euler_bac_a_sable.py</span><span class="py-badge">Libre</span></div>
+      </div>
+      <div class="py-acts">
+        <button class="btn-run" onclick="runPy('py5')">▶ Exécuter</button>
+        <button class="btn-dl" onclick="dlPy('py5')">⬇ .py</button>
+        <button class="btn-rst" onclick="rstPy('py5')">↺</button>
+      </div>
+    </div>
+    <textarea class="py-code" id="py5-code">import math
+
+# ── Méthode d'Euler — programme officiel Terminale ─────
+# Résoudre numériquement y' = f(x, y), y(x0) = y0
+
+def euler(f, x0, y0, xf, n):
+    """Méthode d'Euler : n pas de h = (xf-x0)/n."""
+    h = (xf - x0) / n
+    x, y = x0, y0
+    for _ in range(n):
+        y = y + h * f(x, y)
+        x = x + h
+    return x, y
+
+# ── Exemple 1 : y' = y, y(0) = 1 → solution y = e^x ───
+print("=== Euler sur y' = y, y(0) = 1 ===")
+f1 = lambda x, y: y
+print(f"{'Pas h':>8}  {'y_Euler(1)':>14}  {'e¹ exact':>14}  {'erreur':>10}  {'ordre':>8}")
+prev_err = None
+for n in [5, 10, 20, 50, 100, 500]:
+    _, y_approx = euler(f1, 0, 1, 1, n)
+    exact = math.e
+    err = abs(y_approx - exact)
+    h = 1/n
+    ordre = f"{prev_err/err:.2f}" if prev_err else "—"
+    print(f"{h:>8.4f}  {y_approx:>14.10f}  {exact:>14.10f}  {err:>10.2e}  {ordre:>8}")
+    prev_err = err
+
+print()
+# ── Exemple 2 : y' = -y + 3, y(0) = 1 → solution y = -2e^(-x)+3 ─
+print("=== Euler sur y' = -y+3, y(0) = 1 ===")
+f2 = lambda x, y: -y + 3
+exact_f2 = lambda x: -2*math.exp(-x) + 3
+for t in [0, 1, 2, 5, 10]:
+    _, y_num = euler(f2, 0, 1, t, max(1, t*100))
+    y_ex = exact_f2(t)
+    print(f"  t={t:3}: Euler={y_num:.6f}  exact={y_ex:.6f}  err={abs(y_num-y_ex):.2e}")
+</textarea>
+    <div class="py-out" id="py5-out"></div>
+  </div>
+</section>
+
+<!-- ══════════ 10 QCM ══════════ -->
+<section id="qcm">
+  <div class="sec-hd"><span class="sec-num">10</span><h2>QCM interactif</h2></div>
+  <div class="qcm-top">
+    <div class="chrono">
+      <span style="font-size:.75rem;color:var(--ink3)">⏱</span>
+      <span class="chrono-d" id="c-d">00:00</span>
+      <button class="btn-s" id="btn-c" onclick="toggleC()" style="padding:.24rem .58rem;font-size:.7rem;">Pause</button>
+      <button class="btn-s" onclick="resetC()" style="padding:.24rem .58rem;font-size:.7rem;">↺</button>
+    </div>
+    <div><span style="font-size:.82rem;color:var(--ink3)">Score : </span><span class="score-v" id="sc-v">0 / 0</span></div>
+  </div>
+  <div id="qcm-c"></div>
+  <div class="qcm-acts">
+    <button class="btn-p" onclick="submitQCM()">Valider le QCM</button>
+    <button class="btn-s" onclick="newQCM()">↺ Nouveau QCM</button>
+  </div>
+  <div class="qcm-res" id="qcm-r">
+    <div class="res-sc" id="r-sc"></div>
+    <div class="res-msg" id="r-msg"></div>
+    <br>
+    <button class="btn-p" onclick="newQCM()">↺ Nouveau QCM</button>
+  </div>
+</section>
+
+<!-- ══════════ 11 CONTACT ══════════ -->
+<section id="contact">
+  <div class="sec-hd"><span class="sec-num">11</span><h2>Prendre rendez-vous</h2></div>
+  <div class="cg">
+    <a class="cc" href="https://docs.google.com/forms/d/e/1FAIpQLSfiOvJG1wicFQY8EQufqy5YxGgTPSFPxdyb-OAtk95SUGxWFA/viewform" target="_blank" rel="noopener">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=f5c842&bgcolor=0a1e34&data=https%3A%2F%2Fdocs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLSfiOvJG1wicFQY8EQufqy5YxGgTPSFPxdyb-OAtk95SUGxWFA%2Fviewform" alt="QR">
+      <div class="cc-t">Formulaire</div><div class="cc-s">Avis, erreur, question</div>
+      <span class="cc-l">Google Forms ↗</span>
+    </a>
+    <a class="cc" href="https://calendly.com/didaskalosmanthanon/30min" target="_blank" rel="noopener">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=26d4c0&bgcolor=0a1e34&data=https%3A%2F%2Fcalendly.com%2Fdidaskalosmanthanon%2F30min" alt="QR">
+      <div class="cc-t">Élèves — 30 min</div><div class="cc-s">Soutien individuel</div>
+      <span class="cc-l">Calendly ↗</span>
+    </a>
+    <a class="cc" href="https://calendly.com/didaskalosmanthanon/appel-pro-formation-ou-collaboration-45-min" target="_blank" rel="noopener">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=50d890&bgcolor=0a1e34&data=https%3A%2F%2Fcalendly.com%2Fdidaskalosmanthanon%2Fappel-pro-formation-ou-collaboration-45-min" alt="QR">
+      <div class="cc-t">Professeurs — 45 min</div><div class="cc-s">Formation, collaboration</div>
+      <span class="cc-l">Calendly ↗</span>
+    </a>
+    <a class="cc" href="https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" target="_blank" rel="noopener">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=a078f0&bgcolor=0a1e34&data=https%3A%2F%2Fcalendly.com%2Fdidaskalosmanthanon%2Fpoint-parents-presentation-de-l-outil-15-min" alt="QR">
+      <div class="cc-t">Parents — 15 min</div><div class="cc-s">Présentation &amp; suivi</div>
+      <span class="cc-l">Calendly ↗</span>
+    </a>
+  </div>
+  <p style="text-align:center;margin-top:2.5rem;font-size:.74rem;color:var(--ink3);font-family:var(--font-m);letter-spacing:.06em;">
+    TERMINALE · SPÉCIALITÉ MATHÉMATIQUES ·
+    <a href="https://eduscol.education.gouv.fr/sites/default/files/document/spe246annexe1158907pdf-84159.pdf"
+       target="_blank" style="color:var(--yellow);text-decoration:none;">PROGRAMME OFFICIEL ÉDUSCOL</a>
+    · PRIMITIVES &amp; ÉQUATIONS DIFFÉRENTIELLES (P. 14)
+  </p>
+</section>
+</main>
+
+<script>
+// ── HELPERS ───────────────────────────────────────────
+const PI = Math.PI;
+const R4 = v => isFinite(v) ? +(Math.round(v*10000)/10000) : (v>0?'+∞':'-∞');
+
+// ── CANVAS BASE ───────────────────────────────────────
+function setupCanvas(id, H) {
+  const c = document.getElementById(id); if(!c) return null;
+  const ctx = c.getContext('2d');
+  const W = c.offsetWidth || 880; c.width = W; c.height = H;
+  return {ctx, W, H};
+}
+
+function drawBase(ctx, W, H, xmin, xmax, ymin, ymax, pad) {
+  const gW=W-pad.l-pad.r, gH=H-pad.t-pad.b;
+  const toX=x=>pad.l+(x-xmin)/(xmax-xmin)*gW;
+  const toY=y=>pad.t+gH-(y-ymin)/(ymax-ymin)*gH;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#0a1e34'; ctx.fillRect(0,0,W,H);
+  // blueprint grid
+  ctx.strokeStyle='rgba(15,42,72,0.9)'; ctx.lineWidth=0.7;
+  for(let gx=Math.ceil(xmin);gx<=Math.floor(xmax);gx++){
+    const x=toX(gx); ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,pad.t+gH);ctx.stroke();
+    if(gx!==0){ctx.fillStyle='#2c4860';ctx.font='9px JetBrains Mono,monospace';ctx.fillText(gx,x-4,pad.t+gH+12);}
+  }
+  for(let gy=Math.ceil(ymin);gy<=Math.floor(ymax);gy++){
+    const y=toY(gy); ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+gW,y);ctx.stroke();
+    if(gy!==0){ctx.fillStyle='#2c4860';ctx.font='9px JetBrains Mono,monospace';ctx.fillText(gy,2,y+3);}
+  }
+  if(ymin<0&&ymax>0){const y0=toY(0);ctx.strokeStyle='rgba(245,200,66,0.15)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad.l,y0);ctx.lineTo(pad.l+gW,y0);ctx.stroke();}
+  if(xmin<0&&xmax>0){const x0=toX(0);ctx.strokeStyle='rgba(245,200,66,0.15)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,pad.t);ctx.lineTo(x0,pad.t+gH);ctx.stroke();}
+  return {toX,toY,gW,gH};
+}
+
+function drawCurveC(ctx,pts,toX,toY,col,lw=2){
+  ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();let pen=true;
+  pts.forEach(p=>{if(!p){pen=true;return;}const px=toX(p.x),py=toY(p.y);pen?ctx.moveTo(px,py):ctx.lineTo(px,py);pen=false;});
+  ctx.stroke();
+}
+
+function sample(f,a,b,N,clip=30){
+  const pts=[];
+  for(let i=0;i<=N;i++){
+    const x=a+i/N*(b-a);
+    try{const y=f(x);pts.push(isFinite(y)&&Math.abs(y)<clip?{x,y}:null);}catch{pts.push(null);}
+  }
+  return pts;
+}
+
+// ── ED1 GRAPH ────────────────────────────────────────
+function drawED1(){
+  const g=setupCanvas('canvas-ed1',300);if(!g)return;
+  const {ctx,W,H}=g;
+  const a=+document.getElementById('ed1-a').value;
+  const y0=+document.getElementById('ed1-y0').value;
+  const fam=document.getElementById('ed1-fam').checked;
+  document.getElementById('ed1-a-v').textContent=a.toFixed(1);
+
+  const xmin=-2,xmax=4,pad={l:45,r:20,t:15,b:30};
+  const yRange=Math.max(4,Math.abs(y0)*2.5);
+  const ymin=-yRange,ymax=yRange;
+  const {toX,toY}=drawBase(ctx,W,H,xmin,xmax,ymin,ymax,pad);
+
+  // Family (multiple C values)
+  if(fam){
+    const Cvals=[-3,-2,-1,-0.5,0.5,1,2,3].filter(c=>c!==0);
+    Cvals.forEach(C=>{
+      const pts=sample(x=>C*Math.exp(a*x),xmin,xmax,W*2,yRange);
+      drawCurveC(ctx,pts,toX,toY,'rgba(38,212,192,0.18)',1);
+    });
+  }
+
+  // Solution through (0, y0)
+  const C=y0;
+  const pts=sample(x=>C*Math.exp(a*x),xmin,xmax,W*2,yRange);
+  drawCurveC(ctx,pts,toX,toY,'#f5c842',2.2);
+
+  // Particular solution y=0
+  const y0line=toY(0);
+  ctx.strokeStyle='rgba(240,80,96,0.4)';ctx.lineWidth=1;ctx.setLineDash([4,3]);
+  ctx.beginPath();ctx.moveTo(pad.l,y0line);ctx.lineTo(pad.l+W-pad.l-pad.r,y0line);ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle='#f5c842';ctx.font='bold 10px JetBrains Mono,monospace';
+  ctx.fillText(`y = ${R4(C)}·e^(${a}x)`,pad.l+4,pad.t+14);
+  ctx.fillStyle='rgba(38,212,192,0.6)';
+  if(fam)ctx.fillText('Famille Ce^(ax)',pad.l+4,pad.t+28);
+}
+window.addEventListener('resize',drawED1);
+setTimeout(drawED1,100);
+
+// ── ED2 GRAPH ────────────────────────────────────────
+function drawED2(){
+  const g=setupCanvas('canvas-ed2',300);if(!g)return;
+  const {ctx,W,H}=g;
+  const a=+document.getElementById('ed2-a').value;
+  const b=+document.getElementById('ed2-b').value;
+  const y0=+document.getElementById('ed2-y0').value;
+  document.getElementById('ed2-a-v').textContent=a.toFixed(1);
+  document.getElementById('ed2-b-v').textContent=b.toFixed(1);
+
+  const xmin=-1,xmax=5,pad={l:45,r:20,t:15,b:30};
+  const ystar= a!==0 ? -b/a : 0;
+  const yRange=Math.max(5,Math.abs(y0-ystar)*2+2);
+  const ymin=ystar-yRange,ymax=ystar+yRange;
+  const {toX,toY}=drawBase(ctx,W,H,xmin,xmax,ymin,ymax,pad);
+
+  // Asymptote y*
+  if(a!==0){
+    const yas=toY(ystar);
+    ctx.strokeStyle='rgba(240,80,96,0.5)';ctx.lineWidth=1.2;ctx.setLineDash([5,3]);
+    ctx.beginPath();ctx.moveTo(pad.l,yas);ctx.lineTo(W-pad.r,yas);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#f05060';ctx.font='10px JetBrains Mono,monospace';
+    ctx.fillText(`y* = ${R4(ystar)}`,W-pad.r-60,yas-4);
+  }
+
+  // Family
+  const Cvals=[-3,-2,-1,1,2,3];
+  Cvals.forEach(C=>{
+    const pts=sample(x=>a!==0?C*Math.exp(a*x)+ystar:b*x+C,xmin,xmax,W*2,yRange+Math.abs(ystar));
+    drawCurveC(ctx,pts,toX,toY,'rgba(38,212,192,0.15)',1);
+  });
+
+  // Solution through (0, y0)
+  const C=a!==0?(y0-ystar):y0;
+  const pts=sample(x=>a!==0?C*Math.exp(a*x)+ystar:b*x+y0,xmin,xmax,W*2,yRange+Math.abs(ystar));
+  drawCurveC(ctx,pts,toX,toY,'#f5c842',2.2);
+
+  ctx.fillStyle='#f5c842';ctx.font='bold 10px JetBrains Mono,monospace';
+  const label=a!==0?`y = ${R4(C)}·e^(${a}x) + ${R4(ystar)}`:`y = ${b}x + ${y0}`;
+  ctx.fillText(label,pad.l+4,pad.t+14);
+}
+window.addEventListener('resize',drawED2);
+setTimeout(drawED2,110);
+
+// ── CHAMP DE VECTEURS ────────────────────────────────
+function drawChamp(){
+  const g=setupCanvas('canvas-champ',360);if(!g)return;
+  const {ctx,W,H}=g;
+  const eq=document.getElementById('cv-eq').value;
+  const a=+document.getElementById('cv-a').value;
+  const b=+document.getElementById('cv-b').value;
+  const xmin=-4,xmax=4,ymin=-4,ymax=4;
+  const pad={l:35,r:15,t:15,b:25};
+  const {toX,toY,gW,gH}=drawBase(ctx,W,H,xmin,xmax,ymin,ymax,pad);
+
+  // slope function
+  const slope=(x,y)=>{
+    switch(eq){
+      case 'ay':  return a*y;
+      case 'ayb': return a*y+b;
+      case 'x':   return x;
+      case 'y2':  return y*y;
+      case 'xy':  return x*y;
+      default:    return 0;
+    }
+  };
+
+  // Draw slope field
+  const nx=18,ny=14;
+  const dx=(xmax-xmin)/nx, dy=(ymax-ymin)/ny;
+  const segLen=Math.min(gW/nx,gH/ny)*0.42;
+
+  for(let i=0;i<=nx;i++){
+    for(let j=0;j<=ny;j++){
+      const x=xmin+i*dx, y=ymax-j*dy;
+      let m=slope(x,y);
+      if(!isFinite(m)||Math.abs(m)>20) continue;
+      const angle=Math.atan(m);
+      const px=toX(x), py=toY(y);
+      const dx2=Math.cos(angle)*segLen/2, dy2=Math.sin(angle)*segLen/2;
+      const mag=Math.min(1,Math.abs(m)/4);
+      ctx.strokeStyle=`rgba(38,212,192,${0.25+mag*0.45})`;
+      ctx.lineWidth=1.1;
+      ctx.beginPath();ctx.moveTo(px-dx2,py+dy2);ctx.lineTo(px+dx2,py-dy2);ctx.stroke();
+      // arrowhead
+      const tip={x:px+dx2,y:py-dy2};
+      const perp=Math.atan2(dy2,-dx2);
+      ctx.fillStyle=`rgba(38,212,192,${0.3+mag*0.4})`;
+      ctx.beginPath();
+      ctx.moveTo(tip.x,tip.y);
+      ctx.lineTo(tip.x-4*Math.cos(perp-0.4),tip.y-4*Math.sin(perp-0.4));
+      ctx.lineTo(tip.x-4*Math.cos(perp+0.4),tip.y-4*Math.sin(perp+0.4));
+      ctx.fill();
+    }
+  }
+
+  // Draw particular solution based on eq
+  const Cvals=[-2,-1,0,1,2];
+  Cvals.forEach(C=>{
+    let f;
+    switch(eq){
+      case 'ay':  f=x=>C*Math.exp(a*x); break;
+      case 'ayb': { const ys=a!==0?-b/a:0; f=x=>a!==0?C*Math.exp(a*x)+ys:b*x+C; break; }
+      case 'x':   f=x=>x*x/2+C; break;
+      case 'y2':
+      case 'xy':  f=null; break;
+    }
+    if(f){
+      const pts=sample(f,xmin,xmax,W*2,4);
+      drawCurveC(ctx,pts,toX,toY,'rgba(245,200,66,0.55)',1.5);
+    }
+  });
+
+  // Labels
+  ctx.fillStyle='#f5c842';ctx.font='bold 10px JetBrains Mono,monospace';
+  const eqLabel={ay:`y' = ${a}·y`,ayb:`y' = ${a}·y + ${b}`,x:`y' = x`,y2:`y' = y²`,xy:`y' = x·y`};
+  ctx.fillText(eqLabel[eq]||'',pad.l+4,pad.t+14);
+}
+window.addEventListener('resize',drawChamp);
+setTimeout(drawChamp,120);
+
+// ── MODEL GRAPH ──────────────────────────────────────
+function drawModel(){
+  const g=setupCanvas('canvas-model',280);if(!g)return;
+  const {ctx,W,H}=g;
+  const sel=document.getElementById('mod-sel').value;
+  const p=+document.getElementById('mod-param').value;
+  document.getElementById('mod-pv').textContent=p.toFixed(2);
+
+  const pad={l:50,r:20,t:15,b:30};
+  let f,label,xmax2=10,ymax2=110,ymin2=0;
+
+  switch(sel){
+    case 'radio':
+      f=t=>100*Math.exp(-p*t);
+      label=`N(t)=100·e^(-${p}t)  λ=${p}  T₁/₂=${R4(Math.log(2)/p)}`;
+      xmax2=Math.max(10,2*Math.log(2)/p*5); ymax2=110; ymin2=0; break;
+    case 'refroid':
+      f=t=>20+(80)*Math.exp(-p*t);
+      label=`T(t)=20+80·e^(-${p}t)  k=${p}`;
+      xmax2=Math.max(10,5/p); ymax2=105; ymin2=15; break;
+    case 'croiss':
+      f=t=>Math.exp(p*t);
+      label=`y(t)=e^(${p}t)  a=${p}`;
+      xmax2=Math.max(4,Math.log(50)/p); ymax2=50; ymin2=0; break;
+    case 'interet':
+      f=t=>1000*Math.exp(p*t);
+      label=`C(t)=1000·e^(${p}t)  r=${p}`;
+      xmax2=Math.max(4,Math.log(4)/p); ymax2=4500; ymin2=0; break;
+  }
+  const {toX,toY}=drawBase(ctx,W,H,0,xmax2,ymin2,ymax2,pad);
+  const pts=sample(f,0,xmax2,W*2,ymax2*1.1);
+  drawCurveC(ctx,pts,toX,toY,'#f5c842',2.4);
+
+  // Half-life marker for radioactivity
+  if(sel==='radio'){
+    const T12=Math.log(2)/p;
+    const xh=toX(T12),yh=toY(50);
+    ctx.strokeStyle='rgba(240,80,96,0.5)';ctx.lineWidth=1;ctx.setLineDash([4,3]);
+    ctx.beginPath();ctx.moveTo(xh,toY(0));ctx.lineTo(xh,yh);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(pad.l,yh);ctx.lineTo(xh,yh);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='#f05060';ctx.font='10px JetBrains Mono,monospace';
+    ctx.fillText(`T₁/₂=${R4(T12)}`,xh+4,toY(0)+pad.t-5);
+  }
+  // Asymptote for cooling
+  if(sel==='refroid'){
+    const yas=toY(20);
+    ctx.strokeStyle='rgba(38,212,192,0.4)';ctx.lineWidth=1;ctx.setLineDash([4,3]);
+    ctx.beginPath();ctx.moveTo(pad.l,yas);ctx.lineTo(W-pad.r,yas);ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  ctx.fillStyle='#f5c842';ctx.font='bold 10px JetBrains Mono,monospace';
+  ctx.fillText(label,pad.l+2,pad.t+14);
+}
+window.addEventListener('resize',drawModel);
+setTimeout(drawModel,130);
+
+// ── CALCULATEURS ─────────────────────────────────────
+const PRIM_DATA={
+  p2x3:  {F:x=>x*x+3*x, label:'F(x) = x² + 3x + C',  name:'2x+3'},
+  x2:    {F:x=>x*x*x/3, label:'F(x) = x³/3 + C',      name:'x²'},
+  cosx:  {F:x=>Math.sin(x),  label:'F(x) = sin(x) + C', name:'cos(x)'},
+  sinx:  {F:x=>-Math.cos(x), label:'F(x) = -cos(x) + C',name:'sin(x)'},
+  ex:    {F:x=>Math.exp(x),  label:'F(x) = eˣ + C',     name:'eˣ'},
+  inv_x: {F:x=>x>0?Math.log(x):NaN, label:'F(x) = ln(x) + C', name:'1/x'},
+  sqrt:  {F:x=>x>0?2*Math.sqrt(x):NaN, label:'F(x) = 2√x + C', name:'1/√x'},
+  xn3:   {F:x=>(2*x+1)**4/8, label:'F(x) = (2x+1)⁴/8 + C', name:'(2x+1)³'},
+};
+function calcPrimitive(){
+  const key=document.getElementById('prim-func').value;
+  const x0=+document.getElementById('prim-x0').value;
+  const y0=+document.getElementById('prim-y0').value;
+  const d=PRIM_DATA[key];if(!d){return;}
+  const el=document.getElementById('prim-res');
+  try{
+    const Fx0=d.F(x0);
+    const C=y0-Fx0;
+    const evalAt=[x0,x0+1,x0+2].map(x=>`F(${R4(x)})=${R4(d.F(x)+C)}`).join('  ');
+    el.textContent=`f(x) = ${d.name}\n${d.label}\nCondition F(${x0}) = ${y0} → C = ${R4(C)}\nSolution : F(x) + C${C>=0?'+':'-'}${Math.abs(R4(C))}\n${evalAt}`;
+  }catch{el.textContent='Valeur hors domaine';}
+}
+calcPrimitive();
+
+const COMP_DATA={
+  ueu:{
+    examples:[
+      {f:'2x·e^(x²)',prim:"e^(x²)",u:'x²',up:'2x'},
+      {f:'cos(x)·e^(sin x)',prim:"e^(sin x)",u:'sin x',up:'cos x'},
+      {f:'e^x · e^(eˣ)',prim:"e^(eˣ)",u:'eˣ',up:"eˣ"},
+    ]
+  },
+  uou:{
+    examples:[
+      {f:'2x/(x²+1)',prim:"ln(x²+1)",u:'x²+1',up:'2x'},
+      {f:'cos x/sin x',prim:"ln|sin x|",u:'sin x',up:'cos x'},
+      {f:"e^x/(e^x+1)",prim:"ln(eˣ+1)",u:'eˣ+1',up:'eˣ'},
+    ]
+  },
+  uun:{
+    examples:[
+      {f:'3x²(x³+1)⁴',prim:"(x³+1)⁵/5",u:'x³+1',up:'3x²'},
+      {f:'2x(x²+1)³',prim:"(x²+1)⁴/4",u:'x²+1',up:'2x'},
+      {f:'cos x·sin²x',prim:"sin³x/3",u:'sin x',up:'cos x'},
+    ]
+  },
+  usqrt:{
+    examples:[
+      {f:'x/√(x²+1)',prim:"√(x²+1)",u:'x²+1',up:'2x → f = (1/2)·u′/√u'},
+      {f:"e^x/√(e^x-1)",prim:"2√(eˣ-1)",u:'eˣ-1',up:"eˣ → f=u'/(2√u)"},
+      {f:'cos x/√(sin x)',prim:"2√(sin x)",u:'sin x',up:'cos x'},
+    ]
+  },
+};
+function calcComp(){
+  const type=document.getElementById('comp-func').value;
+  const idx=+document.getElementById('comp-ex').value;
+  const el=document.getElementById('comp-res');
+  const d=COMP_DATA[type];if(!d)return;
+  const ex=d.examples[idx%d.examples.length];
+  const formNames={ueu:"u'·eᵘ → eᵘ",uou:"u'/u → ln|u|",uun:"u'·uⁿ → uⁿ⁺¹/(n+1)",usqrt:"u'/(2√u) → √u"};
+  el.textContent=`Forme : ${formNames[type]}\n\nf(x) = ${ex.f}\nu = ${ex.u}   u' = ${ex.up}\nPrimitive : ${ex.prim} + C`;
+}
+calcComp();
+
+function calcED1(){
+  const a=+document.getElementById('c1-a').value;
+  const x0=+document.getElementById('c1-x0').value;
+  const y0=+document.getElementById('c1-y0').value;
+  const xv=+document.getElementById('c1-x').value;
+  const el=document.getElementById('c1-res');
+  const C=y0*Math.exp(-a*x0);
+  const yxv=C*Math.exp(a*xv);
+  const T12=a<0?Math.log(2)/Math.abs(a):null;
+  let res=`Équation : y' = ${a}·y   y(${x0}) = ${y0}\n`;
+  res+=`Solution : y(x) = ${R4(C)}·e^(${a}x)\n`;
+  res+=`y(${xv}) = ${R4(yxv)}\n`;
+  if(T12!==null) res+=`Demi-vie T₁/₂ = ln2/${Math.abs(a)} ≈ ${R4(T12)}`;
+  el.textContent=res;
+}
+calcED1();
+
+function calcED2(){
+  const a=+document.getElementById('c2-a').value;
+  const b=+document.getElementById('c2-b').value;
+  const x0=+document.getElementById('c2-x0').value;
+  const y0=+document.getElementById('c2-y0').value;
+  const xv=+document.getElementById('c2-x').value;
+  const el=document.getElementById('c2-res');
+  if(a===0){
+    const C=y0-b*x0;
+    el.textContent=`Équation : y' = ${b}  (a=0)\ny(x) = ${b}x + ${R4(C)}\ny(${xv}) = ${R4(b*xv+C)}`;
+    return;
+  }
+  const ystar=-b/a;
+  const C=(y0-ystar)*Math.exp(-a*x0);
+  const yxv=C*Math.exp(a*xv)+ystar;
+  let res=`Équation : y' = ${a}·y + ${b}   y(${x0}) = ${y0}\n`;
+  res+=`Sol. particulière : y* = ${R4(ystar)}\n`;
+  res+=`Solution : y(x) = ${R4(C)}·e^(${a}x) + ${R4(ystar)}\n`;
+  res+=`y(${xv}) = ${R4(yxv)}\n`;
+  res+=a<0?`Limite en +∞ : ${R4(ystar)}`:'Diverge vers +∞';
+  el.textContent=res;
+}
+calcED2();
+
+// ── PYODIDE ──────────────────────────────────────────
+let pyodide=null,pyoLoad=false;
+const origC={};
+document.querySelectorAll('.py-code').forEach(ta=>{origC[ta.id]=ta.value;});
+async function loadPyo(){
+  if(pyodide)return true;if(pyoLoad)return false;pyoLoad=true;
+  const st=document.getElementById('py-status');st.textContent='⏳ Chargement Python…';
+  try{
+    const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js';
+    document.head.appendChild(s);await new Promise((r,j)=>{s.onload=r;s.onerror=j;});
+    pyodide=await window.loadPyodide();
+    st.textContent='✓ Python prêt';st.classList.add('ready');setTimeout(()=>st.classList.add('hidden'),3000);return true;
+  }catch(e){st.textContent='✗ Erreur Python';return false;}
+}
+async function runPy(id){
+  const code=document.getElementById(id+'-code').value;
+  const out=document.getElementById(id+'-out');
+  out.className='py-out active';out.textContent='⏳ Exécution…';out.style.color='#888';
+  const ok=await loadPyo();
+  if(!ok){out.className='py-out active error';out.textContent='Python non disponible.';return;}
+  try{let s='';pyodide.setStdout({batched:t=>s+=t+'\n'});await pyodide.runPythonAsync(code);out.className='py-out active';out.style.color='#a6e3a1';out.textContent=s||'(aucune sortie)';}
+  catch(e){out.className='py-out active error';out.textContent='⚠ '+e.message;}
+}
+function dlPy(id){const code=document.getElementById(id+'-code').value;const fn=document.getElementById(id+'-code').closest('.py-block').querySelector('.py-title').textContent.trim();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code],{type:'text/plain'}));a.download=fn;a.click();}
+function rstPy(id){document.getElementById(id+'-code').value=origC[id+'-code'];const o=document.getElementById(id+'-out');o.className='py-out';o.textContent='';}
+
+// ── QCM ──────────────────────────────────────────────
+const allQ=[
+  {q:"Une primitive de \\(f(x)=2e^{2x}\\) est :",
+   opts:["\\(e^{2x}\\)","\\(4e^{2x}\\)","\\(2e^{2x}\\)","\\(\\frac{e^{2x}}{2}\\)"],ans:0,
+   exp:"\\(u=2x\\), \\(u'=2\\) → \\(f=u'e^u\\) → primitive \\(e^u=e^{2x}\\)."},
+  {q:"Les solutions de \\(y'=3y\\) sont :",
+   opts:["\\(y=3e^x\\)","\\(y=Ce^{3x}\\)","\\(y=e^{3x}\\)","\\(y=3x+C\\)"],ans:1,
+   exp:"\\(y'=ay\\) → \\(y=Ce^{ax}\\). Ici \\(a=3\\) → \\(y=Ce^{3x}\\), \\(C\\in\\mathbb{R}\\)."},
+  {q:"La solution de \\(y'=-2y\\), \\(y(0)=5\\) est :",
+   opts:["\\(y=5e^{2x}\\)","\\(y=-2e^{5x}\\)","\\(y=5e^{-2x}\\)","\\(y=e^{-2x}+5\\)"],ans:2,
+   exp:"\\(y=Ce^{-2x}\\), \\(y(0)=C=5\\) → \\(y=5e^{-2x}\\)."},
+  {q:"La solution particulière constante de \\(y'=-y+4\\) est :",
+   opts:["\\(y^*=1\\)","\\(y^*=4\\)","\\(y^*=-4\\)","\\(y^*=0\\)"],ans:1,
+   exp:"On pose \\(y'=0\\) : \\(0=-y+4\\) → \\(y^*=4=-b/a=4/1\\)."},
+  {q:"La solution générale de \\(y'=-y+3\\) est :",
+   opts:["\\(y=Ce^x+3\\)","\\(y=Ce^{-x}+3\\)","\\(y=3e^{-x}+C\\)","\\(y=Ce^{-x}-3\\)"],ans:1,
+   exp:"Sol. particulière \\(y^*=3\\), homogène \\(Ce^{-x}\\) → \\(y=Ce^{-x}+3\\)."},
+  {q:"Une primitive de \\(\\frac{2x}{x^2+1}\\) est :",
+   opts:["\\(\\frac{1}{x^2+1}\\)","\\(2\\ln(x^2+1)\\)","\\(\\ln(x^2+1)\\)","\\(\\arctan x\\)"],ans:2,
+   exp:"\\(u=x^2+1\\), \\(u'=2x\\) → forme \\(u'/u\\) → primitive \\(\\ln(x^2+1)\\)."},
+  {q:"La demi-vie \\(T_{1/2}\\) d'un isotope de constante \\(\\lambda=0{,}1\\) est :",
+   opts:["\\(10\\)","\\(\\ln 2/0{,}1\\approx 6{,}93\\)","\\(0{,}1\\)","\\(1/0{,}1=10\\)"],ans:1,
+   exp:"\\(T_{1/2}=\\ln 2/\\lambda=\\ln 2/0{,}1\\approx 6{,}93\\). Ne pas confondre avec \\(1/\\lambda\\)."},
+  {q:"La solution de \\(y'=2y-6\\), \\(y(0)=1\\) vaut en \\(x=1\\) :",
+   opts:["\\(3-2e^2\\)","\\(e^2-2\\)","\\(3-2e\\)","\\(1\\)"],ans:0,
+   exp:"\\(y^*=3\\), sol. gén. \\(y=Ce^{2x}+3\\). \\(y(0)=C+3=1\\) → \\(C=-2\\). \\(y(1)=-2e^2+3\\)."},
+  {q:"Deux primitives d'une même fonction continue sur \\([a;b]\\) diffèrent :",
+   opts:["D'une fonction affine","D'une constante","D'une exponentielle","Elles sont égales"],ans:1,
+   exp:"Théorème fondamental : si \\(F'=G'\\) sur \\(I\\), alors \\(F-G\\) est constante sur \\(I\\)."},
+  {q:"Une primitive de \\(3x^2(x^3+1)^4\\) est :",
+   opts:["\\((x^3+1)^5\\)","\\(\\frac{(x^3+1)^5}{5}\\)","\\(12x(x^3+1)^3\\)","\\(x^3(x^3+1)^4\\)"],ans:1,
+   exp:"\\(u=x^3+1\\), \\(u'=3x^2\\) → forme \\(u'u^4\\) → primitive \\(u^5/5=(x^3+1)^5/5\\)."},
+  {q:"Le modèle \\(N'(t)=-\\lambda N\\) décrit :",
+   opts:["Une croissance logistique","Une désintégration radioactive","Une croissance linéaire","Un refroidissement de Newton"],ans:1,
+   exp:"\\(N'=-\\lambda N\\) avec \\(\\lambda>0\\) → décroissance exponentielle → désintégration radioactive."},
+  {q:"La limite de la solution de \\(y'=-2y+6\\) quand \\(t\\to+\\infty\\) est :",
+   opts:["\\(0\\)","\\(3\\)","\\(6\\)","\\(+\\infty\\)"],ans:1,
+   exp:"Sol. gén. \\(y=Ce^{-2t}+3\\). Quand \\(t\\to+\\infty\\) : \\(Ce^{-2t}\\to 0\\) → \\(y\\to 3=y^*\\)."},
+];
+
+let curQ=[],answered={},cSec=0,cPaused=false,cIntv=null;
+function shuf(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function pad2(n){return String(n).padStart(2,'0');}
+function newQCM(){answered={};curQ=shuf(allQ).slice(0,8);document.getElementById('qcm-r').classList.remove('active');document.getElementById('sc-v').textContent='0 / 0';resetC();startC();renderQ();}
+function renderQ(){
+  const c=document.getElementById('qcm-c');
+  c.innerHTML=curQ.map((q,qi)=>`
+    <div class="qcm-q" id="qq-${qi}">
+      <div class="qcm-question">${qi+1}. ${q.q}</div>
+      <div class="qcm-opts">
+        ${q.opts.map((o,oi)=>`
+          <div class="qcm-opt" id="opt-${qi}-${oi}" onclick="selO(${qi},${oi})">
+            <span class="opt-l">${String.fromCharCode(65+oi)}</span><span>${o}</span>
+          </div>`).join('')}
+      </div>
+      <div class="qcm-fb" id="fb-${qi}"></div>
+    </div>`).join('');
+  if(window.MathJax)MathJax.typeset([c]);
+}
+function selO(qi,oi){if(answered[qi]!==undefined)return;document.querySelectorAll(`#qq-${qi} .qcm-opt`).forEach(e=>e.classList.remove('selected'));document.getElementById(`opt-${qi}-${oi}`).classList.add('selected');answered[qi]=oi;}
+function submitQCM(){
+  let sc=0,tot=curQ.length;
+  curQ.forEach((q,qi)=>{
+    const ch=answered[qi];
+    const qEl=document.getElementById(`qq-${qi}`),fb=document.getElementById(`fb-${qi}`);
+    q.opts.forEach((_,oi)=>{const el=document.getElementById(`opt-${qi}-${oi}`);el.classList.add('disabled');if(oi===q.ans)el.classList.add('correct');if(ch===oi&&ch!==q.ans)el.classList.add('wrong');});
+    if(ch===q.ans){sc++;qEl.classList.add('correct');fb.innerHTML=`✓ Correct ! ${q.exp}`;}
+    else{qEl.classList.add('wrong');fb.innerHTML=`✗ ${ch===undefined?'Non répondu. ':''}Réponse : <strong>${q.opts[q.ans]}</strong>. ${q.exp}`;}
+    fb.classList.add('active');
+  });
+  document.getElementById('sc-v').textContent=`${sc} / ${tot}`;
+  const pct=Math.round(sc/tot*100);
+  const msg=pct>=87?'Excellent — maîtrise complète des primitives et équations diff. !':pct>=62?'Bien ! Revoir quelques méthodes de résolution.':'À retravailler — relire les théorèmes et les exemples.';
+  document.getElementById('r-sc').textContent=`${sc} / ${tot} — ${pct} %`;
+  document.getElementById('r-msg').textContent=msg;
+  document.getElementById('qcm-r').classList.add('active');
+  if(window.MathJax)MathJax.typeset([document.getElementById('qcm-r'),document.getElementById('qcm-c')]);
+  stopC();
+}
+function startC(){stopC();cPaused=false;document.getElementById('btn-c').textContent='Pause';cIntv=setInterval(()=>{if(!cPaused){cSec++;document.getElementById('c-d').textContent=`${pad2(Math.floor(cSec/60))}:${pad2(cSec%60)}`;}},1000);}
+function stopC(){clearInterval(cIntv);cIntv=null;}
+function resetC(){stopC();cSec=0;cPaused=false;document.getElementById('c-d').textContent='00:00';document.getElementById('btn-c').textContent='Pause';}
+function toggleC(){cPaused=!cPaused;document.getElementById('btn-c').textContent=cPaused?'Reprendre':'Pause';}
+newQCM();
+
+// ── SCROLL REVEAL & NAV ──────────────────────────────
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.07});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const navLinks=document.querySelectorAll('nav a');
+window.addEventListener('scroll',()=>{let cur='';document.querySelectorAll('main section').forEach(s=>{if(window.scrollY>=s.offsetTop-130)cur=s.id;});navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));},{passive:true});
+</script>
+</body>
+</html>
